@@ -27,11 +27,15 @@ pub fn create_client() {
 pub fn list_clients() -> Result<(), io::Error> {
     clear_screen();
     let clients = client_service::list()?;
-    for client in clients {
-        println!("--------------------");
-        println!("ID: {}", client.id);
-        println!("Name: {}", client.name);
-        println!("Phone: {}", client.phone);
+    if clients.len() > 0 {
+        for client in clients {
+            println!("--------------------");
+            println!("ID: {}", client.id);
+            println!("Name: {}", client.name);
+            println!("Phone: {}", client.phone);
+        }
+    } else {
+        println!("No clients found");
     }
     pause_until_press_enter();
     clear_screen();
